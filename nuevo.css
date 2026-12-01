@@ -1,0 +1,8 @@
+
+body{background:#f6f8fa}
+.card-soft{border:0;border-radius:12px;box-shadow:0 6px 18px rgba(20,30,40,.08)}
+.section-header{
+    background:linear-gradient(90deg,#9abae0 0%,#f7faf5 100%);
+    font-weight:600
+}
+label{font-weight:600}

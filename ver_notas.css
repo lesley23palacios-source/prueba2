@@ -1,0 +1,2709 @@
+:root {
+            --sidebar-collapsed: 70px;
+            --sidebar-expanded: 220px;
+            --header-height: 70px;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f4f7fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-collapsed);
+            height: 100%;
+            background: linear-gradient(180deg, #85b6fc, #7a9eb3);
+            transition: width 0.3s ease;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .sidebar:hover {
+            width: var(--sidebar-expanded);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-collapsed);
+            right: 0;
+            height: var(--header-height);
+            background: white;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: left 0.3s ease;
+            z-index: 999;
+        }
+
+        .sidebar:hover ~ .header {
+            left: var(--sidebar-expanded);
+        }
+
+        .sidebar .logo {
+            text-align: center;
+            padding: 15px;
+            font-size: 26px;
+            color: white;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 14px;
+            color: white;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .sidebar i {
+            font-size: 20px;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .sidebar span {
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .sidebar:hover span {
+            opacity: 1;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .main-content {
+            margin-left: 70px;
+            margin-top: 90px;
+            padding: 20px;
+        }
+
+        .btn-toggle {
+            background: none;
+            border: none;
+            font-size: 22px;
+            margin-right: 15px;
+        }
+
+        .nota-print {
+            font-size: 22px;
+        }
+
+        .nota-print h6 {
+    display: inline;
+    font-size: 20px;
+    color: #0d6efd;
+    margin: 0;
+    padding: 0;
+}
+
+        .nota-print p {
+            font-size: 20px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .signos {
+            border-left: 1px solid #f4f7fb;
+            padding-left: 15px;
+        }
+
+        .signos .dato {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .nombre-paciente {
+            text-align: left;
+            font-size: 19px;
+            font-weight: bold;
+            margin: 15px 0 20px 0;
+        }
+
+        .encabezado-impresion {
+            display: none;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            border-radius: 8px;
+        }
+
+        .texto-seccion {
+    font-size: 20px;
+    line-height: 1.6;
+    text-align: justify;
+    margin: 8px 0;
+}
+
+.texto-seccion strong {
+    color: #0d6efd;
+    font-weight: bold;
+}
+
+.dato-nota {
+    font-size: 19.5px;
+    line-height: 1.35;
+    text-align: justify;
+    margin: 0 0 8px 0 !important;
+}
+
+.dato-nota strong {
+    font-weight: bold;
+    color: #000 !important;
+}
+
+.datos-expediente-print {
+    display: none;
+}
+
+.datos-expediente-print {
+    width: 100%;
+    border-bottom: 1px solid #000;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+}
+
+
+/* ==========================
+   PARTE IZQUIERDA
+========================== */
+
+.encabezado-impresion {
+    width: 30%;
+    min-width: 230px;
+
+    border-right: 1px solid #000;
+
+    padding: 8px 15px 8px 5px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.encabezado-impresion h3 {
+    margin: 0 0 5px 0;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+.encabezado-impresion .especialidad {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+
+.titulo-nota {
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+
+    border-top: 1px solid #000;
+
+    padding-top: 8px;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================
+   DATOS DEL PACIENTE
+========================== */
+
+.datos-paciente {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 5px 5px 5px 0;
+}
+
+
+.fila-datos {
+    display: flex;
+    width: 100%;
+
+    margin-bottom: 10px;
+
+    gap: 15px;
+}
+
+
+.dato {
+    display: flex;
+    flex-direction: column;
+
+    border-bottom: 1px solid #555;
+
+    min-height: 38px;
+
+    flex: 1;
+}
+
+
+.dato span {
+    font-size: 11px;
+    font-weight: bold;
+
+    margin-bottom: 3px;
+}
+
+
+.dato strong {
+    font-size: 14px;
+    font-weight: normal;
+
+    text-transform: uppercase;
+}
+
+
+/* Nombre más amplio */
+.nombre-paciente {
+    flex: 2;
+}
+
+
+/* Edad */
+.edad-paciente {
+    flex: 1.5;
+}
+
+
+/* Sexo más pequeño */
+.sexo-paciente {
+    max-width: 90px;
+}
+
+.datos-expediente-print {
+    display: none;
+}
+
+@media print {
+
+    @page {
+        size: Letter portrait;
+        margin: 2cm;
+    }
+
+    * {
+        box-sizing: border-box !important;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+
+        background: #fff !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+        color: #000 !important;
+        font-size: 12pt !important;
+    }
+
+
+    /* =====================================================
+       OCULTAR INTERFAZ
+       ===================================================== */
+
+    .sidebar,
+    .header,
+    .btn,
+    .btn-toggle {
+        display: none !important;
+    }
+
+
+    /* =====================================================
+       CONTENEDOR
+       ===================================================== */
+
+    .main-content,
+    .container,
+    .container-fluid {
+        width: 100% !important;
+        max-width: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+
+    /* =====================================================
+       ENCABEZADO GENERAL
+       ===================================================== */
+
+    .encabezado-impresion {
+        display: block !important;
+
+        width: 100% !important;
+
+        margin: 0 0 6px 0 !important;
+        padding: 0 !important;
+
+        text-align: center !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.1 !important;
+    }
+
+    .encabezado-impresion h3,
+    .encabezado-impresion div {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.1 !important;
+    }
+
+    .encabezado-impresion h3 {
+        font-weight: bold !important;
+    }
+
+
+    /* =====================================================
+       CADA NOTA
+       ===================================================== */
+
+    .card {
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        /*
+         * DOS NOTAS EN UNA HOJA
+         */
+        height: 10.1cm !important;
+        min-height: 10.1cm !important;
+        max-height: 10.1cm !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+
+        background: #fff !important;
+
+        /*
+         * IMPORTANTE:
+         * NO ocultar la segunda nota
+         */
+        overflow: visible !important;
+
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+
+    /* =====================================================
+       SEPARADOR ENTRE NOTAS
+       ===================================================== */
+
+    .card + .card {
+        border-top: 1px solid #777 !important;
+
+        padding-top: 4px !important;
+    }
+
+
+    /* =====================================================
+       CONTENIDO
+       ===================================================== */
+
+    .pagina-notas {
+        width: 100% !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.08 !important;
+    }
+
+
+    /* =====================================================
+       ENCABEZADO DE CADA NOTA
+       ===================================================== */
+
+    .card-header {
+        width: 100% !important;
+
+        margin: 0 0 4px 0 !important;
+        padding: 0 0 3px 0 !important;
+
+        background: transparent !important;
+
+        border: none !important;
+        border-bottom: 1px solid #777 !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.05 !important;
+
+        font-weight: bold !important;
+    }
+
+    .card-header * {
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.05 !important;
+    }
+
+
+    /* =====================================================
+       FECHA
+       ===================================================== */
+
+    .fecha-consulta {
+        width: 100% !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        text-align: right !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.05 !important;
+    }
+
+
+    /* =====================================================
+       PACIENTE
+       ===================================================== */
+
+    .nombre-paciente {
+        width: 100% !important;
+
+        margin: 0 0 4px 0 !important;
+        padding: 0 !important;
+
+        text-align: left !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.05 !important;
+
+        font-weight: bold !important;
+    }
+
+    .nombre-paciente strong {
+        font-size: 12pt !important;
+    }
+
+
+    /* =====================================================
+       FILA PRINCIPAL
+       ===================================================== */
+
+    .row {
+        width: 100% !important;
+
+        display: flex !important;
+        flex-wrap: nowrap !important;
+
+        align-items: flex-start !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        gap: 0 !important;
+
+        --bs-gutter-x: 0 !important;
+        --bs-gutter-y: 0 !important;
+    }
+
+
+    /* =====================================================
+       COLUMNA CLÍNICA
+       ===================================================== */
+
+    .col-md-8 {
+        width: 79% !important;
+        flex: 0 0 79% !important;
+
+        margin: 0 !important;
+        padding: 0 8px 0 0 !important;
+
+        border-right: 1px solid #999 !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.08 !important;
+    }
+
+
+    /* =====================================================
+       TEXTO CLÍNICO
+       ===================================================== */
+
+    .dato-nota {
+        width: 100% !important;
+
+        margin: 0 0 2px 0 !important;
+        padding: 0 !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.08 !important;
+
+        text-align: left !important;
+
+        color: #000 !important;
+    }
+
+    .dato-nota strong {
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.08 !important;
+
+        font-weight: bold !important;
+
+        color: #000 !important;
+    }
+
+
+    /* =====================================================
+       SIGNOS VITALES
+       ===================================================== */
+
+    .col-md-4 {
+        width: 21% !important;
+        flex: 0 0 21% !important;
+
+        margin: 0 !important;
+        padding: 0 0 0 8px !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 11pt !important;
+        line-height: 1 !important;
+    }
+
+    .col-md-4 * {
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 11pt !important;
+        line-height: 1 !important;
+    }
+
+
+    /* =====================================================
+       TABLA SIGNOS
+       ===================================================== */
+
+    .col-md-4 table {
+        width: 100% !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        border-collapse: collapse !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 11pt !important;
+    }
+
+    .col-md-4 table th,
+    .col-md-4 table td {
+        padding: 1px 2px !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 11pt !important;
+        line-height: 1 !important;
+
+        color: #000 !important;
+    }
+
+
+    /* =====================================================
+       TEXTO GENERAL
+       ===================================================== */
+
+    p {
+        margin: 0 0 2px 0 !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+        line-height: 1.08 !important;
+    }
+
+    strong,
+    span,
+    label {
+        font-family: Arial, Helvetica, sans-serif !important;
+
+        font-size: 12pt !important;
+    }
+
+
+    /* =====================================================
+       EVITAR SALTOS
+       ===================================================== */
+
+    .card,
+    .pagina-notas,
+    .card-body,
+    .row {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .datos-expediente-print {
+        display: flex !important;
+
+        width: 100%;
+        height: 72px;
+        min-height: 72px;
+
+        margin: 0 0 5px 0;
+
+        border: 1px solid #000;
+
+        box-sizing: border-box;
+
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+.encabezado-impresion h3 {
+        margin: 0;
+
+        font-size: 7px;
+        line-height: 9px;
+
+        font-weight: normal;
+    }
+
+
+    .tabla-datos-paciente {
+        display: table !important;
+    }
+
+    /* Ocultar elementos que no deben salir impresos */
+    .no-print,
+    button,
+    .btn,
+    nav,
+    .navbar {
+        display: none !important;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white !important;
+    }
+
+    
+
+    /* =========================================
+   ENCABEZADO DE IMPRESIÓN
+========================================= */
+
+.datos-expediente-print {
+    width: 100%;
+    display: flex;
+    border: 1px solid #000;
+    min-height: 72px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   PARTE IZQUIERDA
+========================================= */
+
+
+.encabezado-impresion {
+        display: flex !important;
+
+        width: 36%;
+
+        padding: 4px 7px;
+
+        box-sizing: border-box;
+
+        border-right: 1px solid #000;
+
+        flex-direction: column;
+        justify-content: center;
+
+        text-align: center;
+    }
+
+
+
+.encabezado-impresion h3 {
+    margin: 0;
+
+    font-size: 8px;
+    line-height: 12px;
+
+    font-weight: bold;
+}
+
+
+.encabezado-impresion .especialidad {
+        font-size: 7px;
+        line-height: 8px;
+
+        font-weight: normal;
+    }
+
+
+.titulo-nota {
+        margin-top: 4px;
+        padding-top: 3px;
+
+        border-top: 1px solid #000;
+
+        font-size: 9px;
+        line-height: 10px;
+
+        font-weight: normal;
+    }
+
+
+/* =========================================
+   PARTE DERECHA - DATOS PACIENTE
+========================================= */
+
+.datos-paciente {
+        display: block !important;
+        width: 64%;
+    }
+
+.fila-datos {
+        display: flex;
+
+        width: 100%;
+        height: 35px;
+        min-height: 35px;
+    }
+
+
+/* Cada dato */
+
+.dato {
+        padding: 2px 5px;
+
+        min-height: 35px;
+        height: 35px;
+
+        box-sizing: border-box;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+
+
+/* Quitar línea inferior a la última fila */
+
+.fila-datos:last-child .dato {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   ETIQUETAS
+========================================= */
+
+    .dato span {
+        font-size: 6px;
+        line-height: 7px;
+
+        font-weight: normal;
+    }
+
+    
+
+
+/* =========================================
+   VALORES
+========================================= */
+
+.dato strong {
+        font-size: 8px;
+        line-height: 9px;
+
+        font-weight: normal;
+    }
+
+
+/* =========================================
+   DISTRIBUCIÓN
+========================================= */
+
+.fila-datos:first-child .dato:first-child {
+    width: 28%;
+
+    border-right: 1px solid #000;
+}
+
+
+.nombre-paciente {
+    width: 72%;
+}
+
+
+/* Segunda fila */
+
+.fila-datos:nth-child(2) .dato {
+    border-right: 1px solid #000;
+}
+
+
+.fila-datos:nth-child(2) .dato:last-child {
+    border-right: none;
+}
+
+
+.fila-datos:nth-child(2) .dato:nth-child(1) {
+    width: 35%;
+}
+
+
+.fila-datos:nth-child(2) .edad-paciente {
+    width: 40%;
+}
+
+
+.fila-datos:nth-child(2) .sexo-paciente {
+    width: 25%;
+}
+
+
+/* =========================================
+   IMPRESIÓN
+========================================= */
+
+@media print {
+
+    /* ================================
+   ENCABEZADO PARA IMPRESIÓN
+================================ */
+
+.datos-expediente-print {
+    width: 100%;
+    height: 72px;
+    min-height: 72px;
+    margin: 0 0 5px 0;
+
+    border: 1px solid #000;
+
+    display: grid;
+    grid-template-columns: 30% 70%;
+
+    box-sizing: border-box;
+
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+
+/* ================================
+   DATOS DEL MÉDICO
+================================ */
+
+.encabezado-impresion {
+    width: 100%;
+    height: 100%;
+
+    padding: 4px 6px;
+
+    border-right: 1px solid #000;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.encabezado-impresion h3 {
+    margin: 0;
+
+    font-size: 11px;
+    line-height: 10px;
+
+    text-align: center;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.encabezado-impresion .especialidad {
+    margin: 1px 0 0 0;
+
+    font-size: 11px;
+    line-height: 8px;
+
+    text-align: center;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+
+/* ================================
+   TÍTULO NOTAS DE EVOLUCIÓN
+================================ */
+
+.titulo-nota {
+    margin: 3px 0 0 0;
+    padding: 3px 0 0 0;
+
+    border-top: 1px solid #000;
+
+    font-size: 7px;
+    line-height: 8px;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* ================================
+   DATOS DEL PACIENTE
+================================ */
+
+.datos-paciente {
+    width: 100%;
+    height: 100%;
+
+    box-sizing: border-box;
+}
+
+
+/* ================================
+   FILA DE DATOS
+================================ */
+
+.fila-datos {
+    width: 100%;
+    height: 50%;
+
+    min-height: 0;
+
+    display: grid;
+
+    box-sizing: border-box;
+}
+
+
+/* Primera fila:
+   Expediente | Nombre
+*/
+.fila-datos:first-child {
+    grid-template-columns: 25% 75%;
+}
+
+
+/* Segunda fila:
+   Fecha | Edad | Sexo
+*/
+.fila-datos:last-child {
+    grid-template-columns: 30% 25% 45%;
+}
+
+
+/* ================================
+   CADA DATO
+================================ */
+
+.dato {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    padding: 3px 5px;
+
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.dato:last-child {
+    border-right: none;
+}
+
+
+/* Quitar borde inferior de la última fila */
+.fila-datos:last-child .dato {
+    border-bottom: none;
+}
+
+
+/* ================================
+   ETIQUETAS
+================================ */
+
+.dato span {
+    display: block;
+
+    font-size: 6.5px;
+    line-height: 7px;
+
+    margin-bottom: 1px;
+
+    white-space: nowrap;
+}
+
+
+/* ================================
+   INFORMACIÓN
+================================ */
+
+.dato strong {
+    display: block;
+
+    font-size: 11px;
+    line-height: 9px;
+
+    font-weight: 600;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* ================================
+   IMPRESIÓN
+================================ */
+
+.datos-expediente-print {
+    width: 100%;
+    height: 72px;
+    min-height: 72px;
+
+    margin-top: 0;
+    margin-bottom: 5px;
+
+    border: 1px solid #000;
+
+    display: flex;
+    flex-direction: row;
+
+    box-sizing: border-box;
+
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+
+/* ============================
+   PARTE DEL MÉDICO
+============================ */
+
+.encabezado-impresion {
+    width: 30%;
+    flex: 0 0 30%;
+
+    height: 100%;
+
+    padding: 4px 7px;
+
+    box-sizing: border-box;
+
+    border-right: 1px solid #000;
+
+    overflow: hidden;
+}
+
+
+.encabezado-impresion h3 {
+    margin: 0;
+
+    font-size: 11px;
+    line-height: 10px;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+.encabezado-impresion .especialidad {
+    margin: 1px 0 0 0;
+
+    font-size: 7px;
+    line-height: 8px;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+.titulo-nota {
+    margin-top: 4px;
+    padding-top: 3px;
+
+    border-top: 1px solid #000;
+
+    font-size: 11px;
+    line-height: 7px;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* ============================
+   PARTE DATOS PACIENTE
+============================ */
+
+.datos-paciente {
+    width: 70%;
+    flex: 0 0 70%;
+
+    height: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+}
+
+
+/* ============================
+   FILAS
+============================ */
+
+.fila-datos {
+    width: 100%;
+    height: 50%;
+    min-height: 0;
+
+    display: flex;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================
+   CELDAS
+============================ */
+
+.dato {
+    height: 100%;
+    min-height: 0;
+
+    padding: 3px 5px;
+
+    box-sizing: border-box;
+
+    border-right: 1px solid #000;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+/* Quita el borde de la última celda */
+.dato:last-child {
+    border-right: none;
+}
+
+
+/* ============================
+   TEXTO
+============================ */
+
+.dato span {
+    display: block;
+
+    font-size: 11px;
+    line-height: 7px;
+
+    margin-bottom: 1px;
+
+    white-space: nowrap;
+}
+
+
+.dato strong {
+    display: block;
+
+    font-size: 11px;
+    line-height: 9px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ============================
+   DISTRIBUCIÓN DE LAS CELDAS
+============================ */
+
+/* Primera fila */
+.fila-datos:first-child .dato:nth-child(1) {
+    width: 25%;
+    flex: 0 0 25%;
+}
+
+.fila-datos:first-child .dato:nth-child(2) {
+    width: 75%;
+    flex: 0 0 75%;
+}
+
+
+/* Segunda fila */
+.fila-datos:last-child .dato:nth-child(1) {
+    width: 35%;
+    flex: 0 0 35%;
+}
+
+.fila-datos:last-child .dato:nth-child(2) {
+    width: 25%;
+    flex: 0 0 25%;
+}
+
+.fila-datos:last-child .dato:nth-child(3) {
+    width: 40%;
+    flex: 0 0 40%;
+}
+
+
+/* ============================
+   IMPRESIÓN
+============================ */
+
+
+    .datos-expediente-print {
+        width: 100%;
+        height: 72px;
+        min-height: 72px;
+
+        display: flex;
+        flex-direction: row;
+
+        box-sizing: border-box;
+
+        border: 1px solid #000;
+
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .encabezado-impresion {
+        width: 30%;
+        flex: 0 0 30%;
+
+        height: 100%;
+
+        padding: 4px 7px;
+
+        box-sizing: border-box;
+
+        border-right: 1px solid #000;
+    }
+
+    .datos-paciente {
+        width: 70%;
+        flex: 0 0 70%;
+
+        height: 100%;
+
+        min-width: 0;
+
+        box-sizing: border-box;
+    }
+
+    .fila-datos {
+        width: 100%;
+        height: 50%;
+
+        display: flex;
+
+        box-sizing: border-box;
+    }
+
+    .dato {
+        height: 100%;
+        min-height: 0;
+
+        padding: 3px 5px;
+
+        box-sizing: 2.5px;
+
+        overflow: hidden;
+    }
+
+    .dato span {
+        font-size: 11px;
+        line-height: 7px;
+    }
+
+    .dato strong {
+        font-size: 15px;
+        line-height: 9px;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+}
+
+/* =========================================================
+   AJUSTE FINAL DE IMPRESIÓN
+   - Encabezado con datos del paciente una sola vez por hoja
+   - Nombre NO aparece dentro de cada nota
+   - Máximo 2 notas por hoja
+   - Las notas quedan inmediatamente debajo del encabezado
+   ========================================================= */
+
+@media print {
+
+    @page {
+        size: Letter portrait;
+        margin: 1.2cm;
+    }
+
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    .pagina-impresion {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+    }
+
+    .pagina-impresion:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+    }
+
+    /* TABLA / ENCABEZADO DEL PACIENTE */
+    .pagina-impresion .datos-expediente-print {
+        display: flex !important;
+        width: 100% !important;
+        height: 2.25cm !important;
+        min-height: 2.25cm !important;
+        max-height: 2.25cm !important;
+        margin: 0 0 0.12cm 0 !important;
+        padding: 0 !important;
+        border: 1px solid #000 !important;
+        box-sizing: border-box !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .pagina-impresion .encabezado-impresion {
+        display: flex !important;
+        width: 30% !important;
+        flex: 0 0 30% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 2px 5px !important;
+        border-right: 1px solid #000 !important;
+        box-sizing: border-box !important;
+        justify-content: center !important;
+        text-align: center !important;
+        overflow: hidden !important;
+    }
+
+    .pagina-impresion .encabezado-impresion h3 {
+        margin: 0 !important;
+        font-size: 15px !important;
+        line-height: 10px !important;
+        font-weight: bold !important;
+        white-space: normal !important;
+    }
+
+    .pagina-impresion .encabezado-impresion .especialidad {
+        margin: 1px 0 0 0 !important;
+        font-size: 14px !important;
+        line-height: 8px !important;
+        white-space: normal !important;
+    }
+
+    .pagina-impresion .titulo-nota {
+        margin: 2px 0 0 0 !important;
+        padding: 2px 0 0 0 !important;
+        border-top: 1px solid #000 !important;
+        font-size: 14px !important;
+        line-height: 8px !important;
+        white-space: nowrap !important;
+    }
+
+    .pagina-impresion .datos-paciente {
+        display: block !important;
+        width: 70% !important;
+        flex: 0 0 70% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .pagina-impresion .fila-datos {
+        display: flex !important;
+        width: 100% !important;
+        height: 50% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .pagina-impresion .datos-paciente .dato {
+        height: 100% !important;
+        min-height: 0 !important;
+        padding: 2px 4px !important;
+        border-right: 1px solid #000 !important;
+        border-bottom: 1px solid #000 !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    .pagina-impresion .datos-paciente .dato:last-child {
+        border-right: none !important;
+    }
+
+    .pagina-impresion .fila-datos:last-child .dato {
+        border-bottom: none !important;
+    }
+
+    .pagina-impresion .dato span {
+        display: block !important;
+        margin: 0 0 1px 0 !important;
+        font-size: 15px !important;
+        line-height: 7px !important;
+        white-space: nowrap !important;
+    }
+
+    .pagina-impresion .dato strong {
+        display: block !important;
+        font-size: 14px !important;
+        line-height: 9px !important;
+        font-weight: 600 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .pagina-impresion .fila-datos:first-child .dato:nth-child(1) {
+        width: 25% !important;
+        flex: 0 0 25% !important;
+    }
+
+    .pagina-impresion .fila-datos:first-child .dato:nth-child(2) {
+        width: 75% !important;
+        flex: 0 0 75% !important;
+    }
+
+    .pagina-impresion .fila-datos:last-child .dato:nth-child(1) {
+        width: 35% !important;
+        flex: 0 0 35% !important;
+    }
+
+    .pagina-impresion .fila-datos:last-child .dato:nth-child(2) {
+        width: 25% !important;
+        flex: 0 0 25% !important;
+    }
+
+    .pagina-impresion .fila-datos:last-child .dato:nth-child(3) {
+        width: 40% !important;
+        flex: 0 0 40% !important;
+    }
+
+    @media print {
+
+    .pagina-impresion > .card {
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        /* IMPORTANTE: permitir que la nota crezca */
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        margin: 0 0 0.18cm 0 !important;
+        padding: 0 !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+
+        background: #fff !important;
+
+        /* NO cortar el contenido */
+        overflow: visible !important;
+
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+
+}
+    .pagina-impresion > .card:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    /* No repetir el nombre del paciente dentro de la nota */
+    .pagina-impresion .card .nombre-paciente {
+        display: none !important;
+    }
+
+    .pagina-impresion .card-header {
+        width: 100% !important;
+        margin: 0 0 3px 0 !important;
+        padding: 0 0 2px 0 !important;
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid #777 !important;
+        font-size: 15pt !important;
+        line-height: 1 !important;
+    }
+
+    .pagina-impresion .card-header * {
+        font-size: 14pt !important;
+        line-height: 1 !important;
+    }
+
+    .pagina-impresion .fecha-consulta {
+        text-align: right !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .pagina-impresion .card-body {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .pagina-impresion .row {
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+
+    .pagina-impresion .col-md-8 {
+        width: 79% !important;
+        flex: 0 0 79% !important;
+        margin: 0 !important;
+        padding: 0 7px 0 0 !important;
+        border-right: 1px solid #999 !important;
+        font-size: 11pt !important;
+        line-height: 1.05 !important;
+        box-sizing: border-box !important;
+    }
+
+    .pagina-impresion .col-md-4 {
+        width: 21% !important;
+        flex: 0 0 21% !important;
+        margin: 0 !important;
+        padding: 0 0 0 7px !important;
+        font-size: 8pt !important;
+        line-height: 1 !important;
+        box-sizing: border-box !important;
+    }
+
+    .pagina-impresion .dato-nota {
+        width: 100% !important;
+        margin: 0 0 2px 0 !important;
+        padding: 0 !important;
+        font-size: 11pt !important;
+        line-height: 1.05 !important;
+        text-align: left !important;
+        color: #000 !important;
+    }
+
+    .pagina-impresion .dato-nota strong {
+        font-size: 9pt !important;
+        line-height: 1.05 !important;
+        font-weight: bold !important;
+        color: #000 !important;
+    }
+
+    .pagina-impresion .col-md-4 table {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-collapse: collapse !important;
+        font-size: 13pt !important;
+    }
+
+    .pagina-impresion .col-md-4 table th,
+    .pagina-impresion .col-md-4 table td {
+        padding: 1px 2px !important;
+        font-size: 11pt !important;
+        line-height: 1 !important;
+    }
+
+    /* Los controles no deben imprimirse */
+    .pagina-impresion .btn,
+    .pagina-impresion button,
+    .no-print,
+    nav,
+    .navbar {
+        display: none !important;
+    }
+}
+/* ==========================================================
+   IMPRESIÓN - HISTORIA CLÍNICA / NOTAS DE EVOLUCIÓN
+   ========================================================== */
+
+@media print {
+
+    /* ======================================================
+       CONFIGURACIÓN DE LA HOJA
+       ====================================================== */
+
+    @page {
+        size: Letter portrait;
+        margin: 1.2cm;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+
+    /* ======================================================
+       CONTENEDOR PRINCIPAL DE IMPRESIÓN
+       ====================================================== */
+
+    .pagina-impresion {
+        width: 100% !important;
+        height: auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #fff !important;
+
+        overflow: visible !important;
+
+        page-break-after: always !important;
+        break-after: page !important;
+    }
+
+    .pagina-impresion:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+    }
+
+
+    /* ======================================================
+       TABLA / ENCABEZADO DEL PACIENTE
+       ====================================================== */
+
+    .pagina-impresion .datos-expediente-print {
+
+        display: flex !important;
+
+        width: 100% !important;
+
+        height: 2.25cm !important;
+        min-height: 2.25cm !important;
+        max-height: 2.25cm !important;
+
+        margin: 0 0 0.15cm 0 !important;
+        padding: 0 !important;
+
+        border: 1px solid #000 !important;
+
+        box-sizing: border-box !important;
+
+        overflow: hidden !important;
+
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+
+    /* ======================================================
+       PARTE IZQUIERDA
+       MÉDICO / ESPECIALIDAD / NOTAS DE EVOLUCIÓN
+       ====================================================== */
+
+    .pagina-impresion .encabezado-impresion {
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        justify-content: center !important;
+        align-items: center !important;
+
+        width: 30% !important;
+        flex: 0 0 30% !important;
+
+        height: 100% !important;
+
+        margin: 0 !important;
+        padding: 3px 5px !important;
+
+        border-right: 1px solid #000 !important;
+
+        box-sizing: border-box !important;
+
+        text-align: center !important;
+
+        overflow: hidden !important;
+    }
+
+
+    .pagina-impresion .encabezado-impresion h1,
+    .pagina-impresion .encabezado-impresion h2,
+    .pagina-impresion .encabezado-impresion h3 {
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 10pt !important;
+
+        line-height: 1.05 !important;
+
+        font-weight: bold !important;
+
+        white-space: normal !important;
+    }
+
+
+    .pagina-impresion .encabezado-impresion .especialidad {
+
+        margin: 1px 0 0 0 !important;
+        padding: 0 !important;
+
+        font-size: 10pt !important;
+
+        line-height: 1 !important;
+
+        white-space: normal !important;
+    }
+
+
+    .pagina-impresion .titulo-nota {
+
+        margin: 2px 0 0 0 !important;
+        padding: 2px 0 0 0 !important;
+
+        border-top: 1px solid #000 !important;
+
+        font-size: 10pt !important;
+
+        line-height: 1 !important;
+
+        white-space: nowrap !important;
+    }
+
+
+    /* ======================================================
+       DATOS DEL PACIENTE
+       ====================================================== */
+
+    .pagina-impresion .datos-paciente {
+
+        display: block !important;
+
+        width: 70% !important;
+        flex: 0 0 70% !important;
+
+        height: 100% !important;
+
+        min-width: 0 !important;
+
+        overflow: hidden !important;
+    }
+
+
+    /* Cada fila */
+
+    .pagina-impresion .fila-datos {
+
+        display: flex !important;
+
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+
+        width: 100% !important;
+
+        height: 50% !important;
+
+        min-height: 0 !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+
+    /* Cada campo */
+
+    .pagina-impresion .fila-datos .dato {
+
+        display: flex !important;
+
+        align-items: center !important;
+
+        justify-content: flex-start !important;
+
+        height: 100% !important;
+
+        min-height: 0 !important;
+
+        margin: 0 !important;
+
+        padding: 2px 5px !important;
+
+        box-sizing: border-box !important;
+
+        border-right: 1px solid #000 !important;
+
+        border-bottom: 1px solid #000 !important;
+
+        overflow: hidden !important;
+
+        white-space: nowrap !important;
+    }
+
+
+    /* ======================================================
+       ETIQUETAS
+       EJEMPLO: EDAD:
+       ====================================================== */
+
+    .pagina-impresion .fila-datos .dato span {
+
+        display: inline !important;
+
+        margin: 0 4px 0 0 !important;
+
+        padding: 0 !important;
+
+        font-size: 10pt !important;
+
+        line-height: 1 !important;
+
+        font-weight: bold !important;
+
+        white-space: nowrap !important;
+
+        flex-shrink: 0 !important;
+    }
+
+
+    /* ======================================================
+       VALORES
+       EJEMPLO: 3 AÑOS
+       ====================================================== */
+
+    .pagina-impresion .fila-datos .dato strong {
+
+        display: inline !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        font-size: 10pt !important;
+
+        line-height: 1 !important;
+
+        font-weight: normal !important;
+
+        white-space: nowrap !important;
+
+        overflow: hidden !important;
+
+        text-overflow: clip !important;
+
+        min-width: 0 !important;
+    }
+
+
+    /* ======================================================
+       PRIMERA FILA
+       
+       N.E: 68
+       NOMBRE: MIGUEL MATIAS MONTOYA CRUZ
+       ====================================================== */
+
+    .pagina-impresion .fila-datos:first-child .dato:nth-child(1) {
+
+        width: 25% !important;
+        flex: 0 0 25% !important;
+    }
+
+
+    .pagina-impresion .fila-datos:first-child .dato:nth-child(2) {
+
+        width: 75% !important;
+        flex: 0 0 75% !important;
+
+        border-right: none !important;
+    }
+
+
+    /* ======================================================
+       SEGUNDA FILA
+
+       F.N: 10/10/2025
+       EDAD: 5 MESES
+       SEXO: MASCULINO
+       ====================================================== */
+
+    .pagina-impresion .fila-datos:last-child .dato:nth-child(1) {
+
+        width: 35% !important;
+        flex: 0 0 35% !important;
+    }
+
+
+    .pagina-impresion .fila-datos:last-child .dato:nth-child(2) {
+
+        width: 25% !important;
+        flex: 0 0 25% !important;
+    }
+
+
+    .pagina-impresion .fila-datos:last-child .dato:nth-child(3) {
+
+        width: 40% !important;
+        flex: 0 0 40% !important;
+
+        border-right: none !important;
+    }
+
+
+    /* Quitar borde inferior de última fila */
+
+    .pagina-impresion .fila-datos:last-child .dato {
+
+        border-bottom: none !important;
+    }
+
+
+    /* ======================================================
+       CADA NOTA DE EVOLUCIÓN
+       
+       IMPORTANTE:
+       NO HAY ALTURA FIJA
+       NO SE OCULTA EL CONTENIDO
+       ====================================================== */
+
+    .pagina-impresion > .card {
+
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        max-height: none !important;
+
+        margin: 0 0 0.2cm 0 !important;
+
+        padding: 0 !important;
+
+        border: none !important;
+
+        border-radius: 0 !important;
+
+        box-shadow: none !important;
+
+        background: #fff !important;
+
+        overflow: visible !important;
+
+        page-break-inside: auto !important;
+
+        break-inside: auto !important;
+    }
+
+
+    /* No repetir nombre dentro de la nota */
+
+    .pagina-impresion .card .nombre-paciente {
+
+        display: none !important;
+    }
+
+
+    /* ======================================================
+       ENCABEZADO DE CADA NOTA
+       ====================================================== */
+
+    .pagina-impresion .card-header {
+
+        width: 100% !important;
+
+        margin: 0 0 3px 0 !important;
+
+        padding: 0 0 2px 0 !important;
+
+        background: transparent !important;
+
+        border: none !important;
+
+        border-bottom: 1px solid #777 !important;
+
+        font-size: 11pt !important;
+
+        line-height: 1.1 !important;
+    }
+
+
+    .pagina-impresion .card-header * {
+
+        font-size: 12pt !important;
+
+        line-height: 1.1 !important;
+    }
+
+
+    /* Fecha de consulta */
+
+    .pagina-impresion .fecha-consulta {
+
+        display: block !important;
+
+        width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        text-align: right !important;
+
+        font-size: 11pt !important;
+    }
+
+
+    /* ======================================================
+       CUERPO DE LA NOTA
+       ====================================================== */
+
+    .pagina-impresion .card-body {
+
+        width: 100% !important;
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        max-height: none !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        overflow: visible !important;
+    }
+
+
+    /* ======================================================
+       COLUMNA DE CONTENIDO + SIGNOS VITALES
+       ====================================================== */
+
+    .pagina-impresion .row {
+
+        display: flex !important;
+
+        flex-wrap: nowrap !important;
+
+        align-items: flex-start !important;
+
+        width: 100% !important;
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        gap: 0 !important;
+
+        overflow: visible !important;
+    }
+
+
+    /* ======================================================
+       CONTENIDO PRINCIPAL
+       ====================================================== */
+
+    .pagina-impresion .col-md-8 {
+
+        width: 79% !important;
+
+        flex: 0 0 79% !important;
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        max-height: none !important;
+
+        margin: 0 !important;
+
+        padding: 0 7px 0 0 !important;
+
+        border-right: 1px solid #999 !important;
+
+        box-sizing: border-box !important;
+
+        font-size: 12pt !important;
+
+        line-height: 1.15 !important;
+
+        overflow: visible !important;
+    }
+
+
+    /* ======================================================
+       SIGNOS VITALES
+       ====================================================== */
+
+    .pagina-impresion .col-md-4 {
+
+        width: 21% !important;
+
+        flex: 0 0 21% !important;
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        max-height: none !important;
+
+        margin: 0 !important;
+
+        padding: 0 0 0 7px !important;
+
+        box-sizing: border-box !important;
+
+        font-size: 10pt !important;
+
+        line-height: 1.05 !important;
+
+        overflow: visible !important;
+    }
+
+
+    /* ======================================================
+       DATOS DE LA NOTA
+       ====================================================== */
+
+    .pagina-impresion .dato-nota {
+
+        width: 100% !important;
+
+        height: auto !important;
+
+        margin: 0 0 3px 0 !important;
+
+        padding: 0 !important;
+
+        font-size: 12pt !important;
+
+        line-height: 1.15 !important;
+
+        text-align: left !important;
+
+        color: #000 !important;
+
+        overflow: visible !important;
+    }
+
+
+    .pagina-impresion .dato-nota strong {
+
+        font-size: 12pt !important;
+
+        line-height: 1.15 !important;
+
+        font-weight: bold !important;
+
+        color: #000 !important;
+    }
+
+
+    /* ======================================================
+       TABLA DE SIGNOS VITALES
+       ====================================================== */
+
+    .pagina-impresion .col-md-4 table,
+    .pagina-impresion .tabla-signos {
+
+        width: 100% !important;
+
+        height: auto !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        border-collapse: collapse !important;
+
+        font-size: 11pt !important;
+
+        table-layout: fixed !important;
+    }
+
+
+    .pagina-impresion .col-md-4 table th,
+    .pagina-impresion .col-md-4 table td,
+    .pagina-impresion .tabla-signos th,
+    .pagina-impresion .tabla-signos td {
+
+        padding: 1px 2px !important;
+
+        font-size: 9pt !important;
+
+        line-height: 1.05 !important;
+
+        vertical-align: middle !important;
+
+        word-wrap: break-word !important;
+
+        overflow-wrap: break-word !important;
+    }
+
+
+    /* ======================================================
+       EVITAR CORTES EN ELEMENTOS PEQUEÑOS
+       ====================================================== */
+
+    .pagina-impresion .dato-nota strong,
+    .pagina-impresion .tabla-signos tr {
+
+        page-break-inside: avoid !important;
+
+        break-inside: avoid !important;
+    }
+
+
+    /* ======================================================
+       ELEMENTOS QUE NO DEBEN APARECER AL IMPRIMIR
+       ====================================================== */
+
+    .pagina-impresion .btn,
+    .pagina-impresion button,
+    .no-print,
+    nav,
+    .navbar {
+
+        display: none !important;
+    }
+
+
+    /* ======================================================
+       EVITAR ELEMENTOS DEL SITIO WEB
+       ====================================================== */
+
+    .sidebar,
+    .menu-lateral,
+    .navbar,
+    .botones,
+    .acciones {
+
+        display: none !important;
+    }
+
+
+    /* ======================================================
+       ASEGURAR QUE NO SE CORTE TEXTO
+       ====================================================== */
+
+    .pagina-impresion p,
+    .pagina-impresion div,
+    .pagina-impresion span,
+    .pagina-impresion strong,
+    .pagina-impresion label {
+
+        overflow: visible !important;
+    }
+
+}
+
+/* ==========================================================
+   AJUSTE FINAL - IMPRESIÓN
+   LETRA MÁS GRANDE + MEJOR ESPACIADO
+   ========================================================== */
+
+@media print {
+
+    /* ------------------------------------------
+       CONFIGURACIÓN DE LA HOJA
+       ------------------------------------------ */
+
+    @page {
+        size: Letter portrait;
+        margin: 1cm;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+    }
+
+
+    /* ------------------------------------------
+       TABLA PRINCIPAL DEL PACIENTE
+       ------------------------------------------ */
+
+    .pagina-impresion .datos-expediente-print {
+
+        width: 100% !important;
+
+        /* Un poco más compacta para aprovechar hoja */
+        height: 2.05cm !important;
+        min-height: 2.05cm !important;
+        max-height: 2.05cm !important;
+
+        /* ESPACIO ENTRE TABLA Y FECHA */
+        margin-bottom: 0.40cm !important;
+
+        padding: 0 !important;
+
+        border: 1px solid #000 !important;
+
+        box-sizing: border-box !important;
+
+        overflow: hidden !important;
+    }
+
+
+    /* ------------------------------------------
+       DATOS DEL PACIENTE
+       ------------------------------------------ */
+
+    .pagina-impresion .dato span {
+        font-size: 8pt !important;
+        line-height: 1.1 !important;
+        margin-bottom: 2px !important;
+    }
+
+    .pagina-impresion .dato strong {
+        font-size: 10pt !important;
+        line-height: 1.1 !important;
+        font-weight: normal !important;
+    }
+
+
+    /* ------------------------------------------
+       ENCABEZADO DE CADA NOTA
+       ------------------------------------------ */
+
+    .pagina-impresion .card-header {
+
+        margin: 0 0 5px 0 !important;
+
+        padding: 0 0 4px 0 !important;
+
+        font-size: 11pt !important;
+
+        line-height: 1.2 !important;
+
+        border-bottom: 1px solid #777 !important;
+    }
+
+    .pagina-impresion .card-header * {
+        font-size: 11pt !important;
+        line-height: 1.2 !important;
+    }
+
+
+    /* ------------------------------------------
+       FECHA DE CONSULTA
+       ------------------------------------------ */
+
+    .pagina-impresion .fecha-consulta {
+
+        width: 100% !important;
+
+        /* ESPACIO SUPERIOR */
+        margin-top: 0.12cm !important;
+
+        /* ESPACIO INFERIOR ANTES DEL TEXTO */
+        margin-bottom: 0.18cm !important;
+
+        padding: 0 !important;
+
+        text-align: right !important;
+
+        font-size: 10pt !important;
+
+        line-height: 1.2 !important;
+    }
+
+
+    /* ------------------------------------------
+       CUERPO DE LA NOTA
+       ------------------------------------------ */
+
+    .pagina-impresion .card-body {
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        width: 100% !important;
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        overflow: visible !important;
+    }
+
+
+    /* ------------------------------------------
+       COLUMNA PRINCIPAL
+       ------------------------------------------ */
+
+    .pagina-impresion .col-md-8 {
+
+        width: 79% !important;
+
+        flex: 0 0 79% !important;
+
+        padding: 0 9px 0 0 !important;
+
+        font-size: 11pt !important;
+
+        line-height: 1.22 !important;
+
+        box-sizing: border-box !important;
+
+        border-right: 1px solid #999 !important;
+    }
+
+
+    /* ------------------------------------------
+       TEXTO DE LA NOTA
+       ------------------------------------------ */
+
+    .pagina-impresion .dato-nota {
+
+        width: 100% !important;
+
+        margin: 0 0 5px 0 !important;
+
+        padding: 0 !important;
+
+        font-size: 11pt !important;
+
+        line-height: 1.22 !important;
+
+        text-align: left !important;
+
+        color: #000 !important;
+    }
+
+
+    .pagina-impresion .dato-nota strong {
+
+        font-size: 11pt !important;
+
+        line-height: 1.22 !important;
+
+        font-weight: bold !important;
+
+        color: #000 !important;
+    }
+
+
+    /* ------------------------------------------
+       SIGNOS VITALES
+       ------------------------------------------ */
+
+    .pagina-impresion .col-md-4 {
+
+        width: 21% !important;
+
+        flex: 0 0 21% !important;
+
+        padding: 0 0 0 9px !important;
+
+        font-size: 9pt !important;
+
+        line-height: 1.1 !important;
+
+        box-sizing: border-box !important;
+    }
+
+
+    .pagina-impresion .col-md-4 table,
+    .pagina-impresion .tabla-signos {
+
+        width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        border-collapse: collapse !important;
+
+        font-size: 9pt !important;
+
+        table-layout: fixed !important;
+    }
+
+
+    .pagina-impresion .col-md-4 table th,
+    .pagina-impresion .col-md-4 table td,
+    .pagina-impresion .tabla-signos th,
+    .pagina-impresion .tabla-signos td {
+
+        padding: 2px 3px !important;
+
+        font-size: 9pt !important;
+
+        line-height: 1.15 !important;
+
+        vertical-align: middle !important;
+
+        word-wrap: break-word !important;
+
+        overflow-wrap: break-word !important;
+    }
+
+
+    /* ------------------------------------------
+       SEPARACIÓN ENTRE NOTAS
+       ------------------------------------------ */
+
+    .pagina-impresion > .card {
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        max-height: none !important;
+
+        margin: 0 0 0.35cm 0 !important;
+
+        padding: 0 !important;
+
+        overflow: visible !important;
+
+        page-break-inside: auto !important;
+
+        break-inside: auto !important;
+    }
+
+
+    /* ------------------------------------------
+       PÁRRAFOS
+       ------------------------------------------ */
+
+    .pagina-impresion p {
+
+        font-size: 11pt !important;
+
+        line-height: 1.22 !important;
+
+        margin-top: 0 !important;
+
+        margin-bottom: 4px !important;
+    }
+
+
+    /* ------------------------------------------
+       OCULTAR INTERFAZ
+       ------------------------------------------ */
+
+    .sidebar,
+    .header,
+    .btn,
+    .btn-toggle,
+    button,
+    nav,
+    .navbar,
+    .no-print {
+
+        display: none !important;
+    }
+}
