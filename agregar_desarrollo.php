@@ -11,9 +11,7 @@ $id = intval($_GET['id']);
 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // ----------------------------
-    // Desarrollo
-    // ----------------------------
+   
     $seno_materno   = isset($_POST['seno_materno']) ? 1 : 0;
     $formula        = isset($_POST['formula']) ? 1 : 0;
     $cual           =$_POST['CUAL'];
@@ -45,9 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     $conn->query($sql);
 
-    // ----------------------------
-    // Antecedentes Familiares
-    // ----------------------------
+    
     $mama             = $_POST['mama'];
     $papa             = $_POST['papa'];
     $hermanos         = $_POST['hermanos'];
@@ -70,9 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     $conn->query($sql);
 
-    // ----------------------------
-    // Antecedentes Personales
-    // ----------------------------
+    
     $fracturas                 = $_POST['fracturas'];
     $fracturas_donde           = $_POST['fracturas_donde'];
     $alergias                  = $_POST['alergias'];
@@ -108,9 +102,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     $conn->query($sql);
 
-    // ----------------------------
-    // Habitación / Contexto
-    // ----------------------------
+   
     $casa_propia = $_POST['casa_propia'];
     $servicios   = $_POST['servicios'];
     $zoonosis    = $_POST['zoonosis'];
@@ -126,9 +118,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     $conn->query($sql);
 
-    // ----------------------------
-    // Redirección final
-    // ----------------------------
+   
     header("Location: ver_paciente.php?id=$id");
     exit();
 }
