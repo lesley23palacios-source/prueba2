@@ -218,7 +218,7 @@ while($row = $conn_espera->fetch_assoc()){
 
 </div>
 
-<!-- MODAL -->
+<!-- MODCITA -->
 
 <div class="modal fade" id="modalCita">
 
@@ -316,7 +316,7 @@ while($m = $medicos->fetch_assoc()){
 
                     <div class="row">
 
-                        <!-- FECHA -->
+                     
 
                         <div class="col-md-4 mb-3">
 
@@ -329,7 +329,7 @@ while($m = $medicos->fetch_assoc()){
 
                         </div>
 
-                        <!-- HORA -->
+                       
 
                         <div class="col-md-4 mb-3">
 
@@ -342,7 +342,7 @@ while($m = $medicos->fetch_assoc()){
 
                         </div>
 
-                        <!-- FIN -->
+                      
 
                         <div class="col-md-4 mb-3">
 
@@ -357,7 +357,7 @@ while($m = $medicos->fetch_assoc()){
 
                     </div>
 
-                    <!-- PRIORIDAD -->
+                    
 
                     <div class="mb-3">
 
@@ -382,7 +382,7 @@ while($m = $medicos->fetch_assoc()){
 
                     </div>
 
-                    <!-- ESTADO -->
+                    
 
                     <div class="mb-3">
 
@@ -407,7 +407,7 @@ while($m = $medicos->fetch_assoc()){
 
                     </div>
 
-                    <!-- MOTIVO -->
+                   
 
                     <div class="mb-3">
 
